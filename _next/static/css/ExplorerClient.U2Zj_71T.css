@@ -87,3 +87,158 @@
 @media (max-height: 520px) and (min-width: 561px) {
   #pipeline-viewer #library-toggle { padding-inline: 7px; }
 }
+
+/* Compact instruments in G1 Tracking, when the standard sidebar will not fit. */
+@container tracking-scene (width <= 440px) {
+  [data-instruments-visible="true"][data-instruments-open="true"] {
+    & ._trackingInstruments_hs0qs_1103 {
+      display: block;
+      inset: 5px 5px 5px auto;
+      width: min(144px, 100% - 10px);
+      overflow: hidden auto;
+      background: var(--ex-glass);
+    }
+    & ._instrumentToggle_hs0qs_1239[aria-expanded="true"] {
+      position: absolute;
+      inset: 6px 6px auto auto;
+      width: 22px;
+      height: 22px;
+      font: 400 17px/1 Arial, sans-serif !important;
+      color: var(--ex-muted);
+      border: 0;
+      border-radius: 5px;
+      background: var(--ex-glass);
+      box-shadow: none;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 5;
+    }
+    & ._instrumentToggle_hs0qs_1239[aria-expanded="true"]:hover {
+      background: var(--ex-hover);
+      color: var(--ex-ink);
+    }
+  }
+  ._trackingInstruments_hs0qs_1103 > p[role="status"] { padding: 0 18px 0 4px; }
+  ._trackingInstruments_hs0qs_1103 > [data-physics-telemetry] {
+    padding: 0 6px 5px;
+    min-height: 0;
+    height: auto;
+    container-type: inline-size;
+  }
+  [data-physics-telemetry] {
+    --instrument-headings: 149px;
+    & ._layout_144to_16 { display: grid; gap: 5px; min-height: 0; }
+    & h3 { font-size: 11px; line-height: 14px; }
+    & ._cardHeading_144to_19 {
+      padding-right: 21px;
+      align-items: center;
+      height: 24px;
+      margin: 0;
+    }
+    & ._contactCard_144to_28 { padding-bottom: 5px; }
+    & ._contactRows_144to_29 { gap: 7px; }
+    & ._contactNumbers_144to_31 strong { font-size: 14px; }
+    & ._tangent_144to_39 { font-size: 9px; gap: 1px; letter-spacing: -.025em; }
+    & ._tangent_144to_39 b { font-size: 10px; }
+    & ._contactTrack_144to_35 { height: 3px; margin-top: 2px; }
+    & ._weightReference_144to_41 { font-size: 9px; }
+    & ._torqueHeading_144to_20 { margin-bottom: 3px; }
+    & ._tabs_144to_45 { padding: 1px; gap: 1px; margin-bottom: 3px; }
+    & ._tabs_144to_45 button { font-size: 10px; min-height: 19px; padding: 2px 0; }
+    & ._jointGroup_144to_71 { min-height: 0; }
+    & ._pairColumns_144to_73, & ._pairedRow_144to_74 {
+      grid-template-columns: minmax(0,1fr) repeat(2, 35px);
+      gap: 3px;
+    }
+    & ._jointRows_144to_78 { grid-auto-rows: auto; }
+    & ._jointName_144to_83 { font-size: 10px; letter-spacing: -.02em; }
+    & ._jointValue_144to_84 { padding: 0; }
+    & ._jointValue_144to_84 strong { font-size: 11px; line-height: 1.1; letter-spacing: -.02em; }
+    & ._torqueTrack_144to_88 { height: 2px; margin-top: 1px; }
+    & ._pairedRow_144to_74, & ._waistRow_144to_80 { min-height: clamp(17px, (100cqh - var(--instrument-headings)) / 6, 25px); }
+    & ._jointGroup_144to_71:has(._pairedRow_144to_74:nth-child(7)) ._pairedRow_144to_74 {
+      min-height: clamp(16px, (100cqh - var(--instrument-headings)) / 7, 25px);
+    }
+    & ._scaleNote_144to_110 { font-size: 9px; gap: 3px; }
+  }
+}
+@container tracking-scene (width <= 440px) and (height <= 262px) {
+  [data-physics-telemetry] {
+    & ._layout_144to_16 { gap: 3px; }
+    & ._cardHeading_144to_19 { height: 21px; }
+    & ._contactCard_144to_28 { padding-bottom: 2px; }
+    & ._contactNumbers_144to_31 strong { font-size: 13px; }
+    & ._contactTrack_144to_35 { height: 2px; margin-top: 1px; }
+    & ._torqueHeading_144to_20, & ._tabs_144to_45 { margin-bottom: 2px; }
+    & ._jointValue_144to_84 strong { font-size: 10.5px; line-height: 11px; }
+    & ._pairedRow_144to_74, & ._waistRow_144to_80 { min-height: clamp(16px, (100cqh - 134px) / 6, 21px); }
+    & ._jointGroup_144to_71:has(._pairedRow_144to_74:nth-child(7)) ._pairedRow_144to_74 {
+      min-height: clamp(15px, (100cqh - 134px) / 7, 18px);
+    }
+  }
+}
+@container tracking-scene (300px <= width <= 440px) {
+  /* Leave room on the right while keeping the original camera and orbit target. */
+  [data-instruments-visible="true"][data-instruments-open="true"] ._scenePane_hs0qs_1096 {
+    overflow: hidden;
+    & > ._interactiveCanvas_hs0qs_920 { left: -150px; width: calc(100% + 150px); }
+    & > ._interactiveTools_hs0qs_922, & ._interactiveLoading_hs0qs_1084 {
+      left: calc(50% - 75px);
+      right: auto;
+    }
+    & > ._interactiveTools_hs0qs_922 { bottom: 5px; top: auto; transform: translateX(-50%); padding: 2px; }
+    & > ._interactiveTools_hs0qs_922 button { padding-inline: 6px; min-height: 22px; font-size: 10px; }
+    & ._physicsPanel_hs0qs_959 { inset: 6px 155px 6px 6px; }
+    & ._simulationBadge_hs0qs_966 { height: 25px; padding: 4px 6px; gap: 4px; font-size: 10px; }
+    & ._simulationBadge_hs0qs_966 span, & ._simulationBadge_hs0qs_966 svg { display: none; }
+    & ._physicsControlDock_hs0qs_1109 {
+      visibility: visible;
+      inset: 0 0 auto auto;
+      display: flex;
+      align-items: center;
+      width: max-content;
+      height: 25px;
+      max-width: none;
+      padding: 2px 6px;
+      transform: none;
+    }
+    & ._balanceLegend_hs0qs_1036, & ._physicsLabel_hs0qs_1019 { display: none; }
+    & ._physicsActions_hs0qs_1032 {
+      border: 0;
+      display: flex;
+      flex-direction: row;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+    }
+    & ._physicsActions_hs0qs_1032 button { min-height: 19px; font-size: 10px; }
+    & ._physicsDataButton_hs0qs_1355 { border-left: 1px solid var(--ex-line); margin-left: 5px; padding-left: 5px; }
+    & ._balanceToggle_hs0qs_1033 svg { display: none; }
+  }
+}
+@container tracking-scene (300px <= width < 355px) {
+  [data-instruments-visible="true"][data-instruments-open="true"] ._scenePane_hs0qs_1096 ._physicsActions_hs0qs_1032 button._balanceToggle_hs0qs_1033 {
+    font-size: 0; gap: 0;
+    & svg { display: block; width: 16px; height: 16px; }
+  }
+}
+
+/* Allow space for the weight reference and signed scale when shown. */
+@container tracking-scene (width <= 440px) and (height > 335px) {
+  [data-physics-telemetry] { --instrument-headings: 182px; }
+}
+@container tracking-scene (width < 300px) {
+  [data-instruments-visible="true"][data-instruments-open="true"] ._physicsPanel_hs0qs_959 {
+    visibility: hidden;
+  }
+}
+@container tracking-scene (width <= 440px) and (height < 240px) {
+  ._trackingInstruments_hs0qs_1103 [data-physics-telemetry] ._jointRows_144to_78 {
+    max-height: max(62px, 100cqh - 134px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
